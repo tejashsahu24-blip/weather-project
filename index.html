@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>wheather App- easy Tutorials</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="card" >
+    <div class="search">
+        <input type="text" placeholder="entry city name"
+        spellcheck="false">
+        <button><img src="images/search.png"></button>
+    </div>
+    <div class="error">
+        <p>invalid city name</p>
+    </div>
+    <div class="wheather">
+        <img src="images/rain.png" class="weather-icon">
+        <h1 class="temp">22*c</h1>
+        <h2 class="city">New york</h2>
+        <div class="details">
+            <div class="col">
+                <img src="images/humidity.png">
+                <div>
+                    <p class="humidity">50%</p>
+                    <p>humidity</p>
+                </div>
+            </div>
+              <div class="col">
+                <img src="images/wind.png">
+                <div>
+                    <p class="wind">15 km/h </p>
+                    <p>wind speed</p>
+                </div>
+            </div>
+        </div>
+
+
+    </div>
+</div>
+<script>
+curl --request GET \
+	--url 'https://weather-by-api-ninjas.p.rapidapi.com/v1/weather?city=Seattle' \
+	--header 'Content-Type: application/json' \
+	--header 'x-rapidapi-host: weather-by-api-ninjas.p.rapidapi.com' \
+	--header 'x-rapidapi-key: ee9dbe26c6mshb71f87a8d84929cp18053ajsn5fb3603b45ca'
+const apiKey = "f734328c4a17f533c59c6916ab5352ff"
+const apiUrl = "https://api.openweathermap.org/data/2.5/weather?id=&appid=f734328c4a17f533c59c6916ab5352ff";
+
+
+const searchBox = document.querySelector(".search input");
+const searchBtn = document.querySelector(".search Button");
+const weathericon = document.querySelector(".weather-icon");
+
+async function checkweather(){
+    const response = await fetch(apiUrl + '&appid=${apiKey}');
+
+    if(response.status == 404){
+    
+        document.querySelector(."error").style.display = "block";
+        document.querySelector(."weather").style.display = "none";
+
+    }
+    var data = await response.json()
+
+    console.log(data);
+
+    document.querySelctor(".city").innerHtml = data.name;
+    document.querySelctor(".temp").innerHtml = Math.round(data.main.temp) + "*c";
+    document.querySelctor(".humidity").innerHtml = data.main.humidity + "%";
+    document.querySelctor(".wind").innerHtml = data.wind.speed + " km/h";
+    
+    if(data.weather[0].main == "clouds"){
+        weathericon.src = "image/clouds.png";
+    }
+    else if(data.weather[0].main == "clear"){
+        weathericon.src = "image/clear.png";
+    }
+    else if(data.weather[0].main == "rain"){
+        weathericon.src = "image/rain.png";
+    }    
+    else if(data.weather[0].main == "Drizzle"){
+        weathericon.src = "image/drizzle.png";
+    }
+    else if(data.weather[0].main == "Mist"){
+        weathericon.src = "image/mist.png";
+    }
+
+    document.querySelector(".weather").style.display = "block";
+    document.querySelector(".error").style.display = "none";
+
+}
+
+
+searchBtn.addEventListener("click", ()=>{
+    checkweather(searchBox.value);
+
+})
+
+
+</script>
+</body>
+</html>
